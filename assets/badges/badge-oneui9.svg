@@ -1,34 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="158" height="38" viewBox="0 0 158 38" role="img" aria-label="One UI 9 Port">
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="30" viewBox="0 0 140 30" role="img" aria-label="ONE UI 9: PORT">
   <defs>
-    <linearGradient id="bg_badge-oneui9.svg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#191B22"/>
-      <stop offset="100%" stop-color="#13141A"/>
-    </linearGradient>
-    <linearGradient id="bd_badge-oneui9.svg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#436BEF" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#4C20EE" stop-opacity="0.45"/>
-    </linearGradient>
-    <linearGradient id="sw_badge-oneui9.svg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-100%;150%" dur="3.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;250%" dur="3.6s" repeatCount="indefinite"/>
-    </linearGradient>
-    <clipPath id="cp_badge-oneui9.svg">
-      <rect x="1" y="1" width="156" height="36" rx="18" ry="18"/>
+    <clipPath id="clip_badge_oneui9">
+      <rect width="140" height="30" rx="8"/>
     </clipPath>
+    <linearGradient id="bgR_badge_oneui9" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0072DE"/>
+      <stop offset="100%" stop-color="#1428A0"/>
+    </linearGradient>
+    <linearGradient id="sheen_badge_oneui9" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect x="1" y="1" width="156" height="36" rx="18" ry="18" fill="url(#bg_badge-oneui9.svg)" stroke="url(#bd_badge-oneui9.svg)" stroke-width="1.3"/>
-  <g clip-path="url(#cp_badge-oneui9.svg)">
-    <rect x="1" y="1" width="156" height="36" fill="url(#sw_badge-oneui9.svg)"/>
+  <g clip-path="url(#clip_badge_oneui9)">
+    <rect x="0" y="0" width="86.8" height="30" fill="#1C1F2A"/>
+    <rect x="86.8" y="0" width="54.5" height="30" fill="url(#bgR_badge_oneui9)"/>
+    <!-- Subtle glass shimmer sweep across accent half -->
+    <rect x="-80" y="0" width="60" height="30" fill="url(#sheen_badge_oneui9)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="300 0" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Top glass rim highlight -->
+    <rect x="0.5" y="0.5" width="139" height="29" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
   </g>
-  <g transform="translate(13, 10)" fill="none" stroke="#5C8AFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="2" y="2" width="14" height="14" rx="4.5"/><path d="M6 9l2 2 4-4"/>
+  <g transform="translate(10, 7.5)"><rect x="0.5" y="0.5" width="14" height="14" rx="4.2" fill="#0072DE"/><path d="M4.2 7.7 L6.5 10 L10.9 5.3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g fill="#DCE3F1">
+  <path transform="translate(29.00,18.37) scale(0.01060,-0.01060)" d="M413 -10Q335 -10 267.0 19.5Q199 49 148.5 100.0Q98 151 68.5 219.0Q39 287 39 365Q39 443 68.5 511.0Q98 579 148.5 630.0Q199 681 267.0 710.5Q335 740 413 740Q491 740 559.5 710.5Q628 681 678.5 630.0Q729 579 758.5 511.0Q788 443 788 365Q788 287 758.5 219.0Q729 151 678.5 100.0Q628 49 559.5 19.5Q491 -10 413 -10ZM413 84Q472 84 522.5 106.5Q573 129 610.5 167.0Q648 205 669.5 256.0Q691 307 691 365Q691 423 669.5 474.0Q648 525 610.5 563.5Q573 602 522.5 624.0Q472 646 413 646Q355 646 304.5 624.0Q254 602 217.0 563.5Q180 525 158.5 474.0Q137 423 137 365Q137 307 158.5 256.0Q180 205 217.0 167.0Q254 129 304.5 106.5Q355 84 413 84Z"/>
+  <path transform="translate(38.47,18.37) scale(0.01060,-0.01060)" d="M60 730H170L563 156V730H659V0H556L156 582V0H60Z"/>
+  <path transform="translate(46.80,18.37) scale(0.01060,-0.01060)" d="M60 730H500V638H156V412H500V320H156V93H500V0H60Z"/>
+  <path transform="translate(56.67,18.37) scale(0.01060,-0.01060)" d="M312 -10Q257 -10 210.5 8.0Q164 26 130.0 59.5Q96 93 77.0 140.0Q58 187 58 244V730H154V238Q154 206 166.0 177.5Q178 149 199.5 127.5Q221 106 250.0 93.5Q279 81 312 81Q345 81 374.0 93.5Q403 106 424.5 127.5Q446 149 458.5 177.5Q471 206 471 238V730H567V244Q567 187 547.5 140.0Q528 93 494.0 59.5Q460 26 413.5 8.0Q367 -10 312 -10Z"/>
+  <path transform="translate(63.99,18.37) scale(0.01060,-0.01060)" d="M68 730H165V0H68Z"/>
+  <path transform="translate(70.50,18.37) scale(0.01060,-0.01060)" d="M345 248Q329 243 312.0 240.5Q295 238 278 238Q228 238 184.0 257.0Q140 276 107.5 309.5Q75 343 56.0 388.5Q37 434 37 488Q37 543 57.0 589.0Q77 635 111.5 668.5Q146 702 193.5 721.0Q241 740 295 740Q351 740 398.0 720.5Q445 701 479.5 667.0Q514 633 533.5 587.5Q553 542 553 489Q553 441 538.5 394.5Q524 348 498 312L293 0H178ZM296 325Q330 325 359.5 338.0Q389 351 411.0 373.0Q433 395 445.5 424.5Q458 454 458 488Q458 522 445.5 552.0Q433 582 411.0 604.5Q389 627 359.5 640.0Q330 653 296 653Q263 653 233.0 640.0Q203 627 181.0 604.5Q159 582 146.0 552.0Q133 522 133 488Q133 454 146.0 424.0Q159 394 181.0 372.0Q203 350 233.0 337.5Q263 325 296 325Z"/>
   </g>
-  <circle cx="142" cy="19" r="3.2" fill="#5C8AFF">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="3.2;4.2;3.2" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="38" y="23.5" fill="#F1F4FA" font-family="'One UI Sans', 'SamsungOne', 'Samsung Sharp Sans', 'sec', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.15">One UI 9 Port</text>
+  <g fill="#FFFFFF">
+  <path transform="translate(96.77,18.59) scale(0.01120,-0.01120)" d="M42 730H292Q349 730 397.0 709.5Q445 689 480.0 654.0Q515 619 535.0 571.5Q555 524 555 470Q555 416 535.0 368.0Q515 320 480.0 285.0Q445 250 396.5 229.5Q348 209 291 209H178V0H42ZM178 604V335H282Q312 335 337.0 345.5Q362 356 380.0 374.5Q398 393 408.0 417.5Q418 442 418 470Q418 498 408.0 522.5Q398 547 380.0 565.0Q362 583 337.0 593.5Q312 604 282 604Z"/>
+  <path transform="translate(103.97,18.59) scale(0.01120,-0.01120)" d="M395 -10Q317 -10 249.0 19.5Q181 49 130.5 99.5Q80 150 51.0 218.5Q22 287 22 365Q22 443 51.0 511.0Q80 579 130.5 630.0Q181 681 249.0 710.5Q317 740 395 740Q473 740 541.0 710.5Q609 681 660.0 630.0Q711 579 740.0 511.0Q769 443 769 365Q769 287 740.0 218.5Q711 150 660.0 99.5Q609 49 541.0 19.5Q473 -10 395 -10ZM395 124Q445 124 488.5 143.0Q532 162 564.5 194.5Q597 227 615.5 271.0Q634 315 634 365Q634 415 615.5 459.0Q597 503 564.5 535.5Q532 568 488.5 587.0Q445 606 395 606Q345 606 301.5 587.0Q258 568 226.0 535.5Q194 503 175.5 459.0Q157 415 157 365Q157 315 175.5 271.0Q194 227 226.0 194.5Q258 162 301.5 143.0Q345 124 395 124Z"/>
+  <path transform="translate(113.52,18.59) scale(0.01120,-0.01120)" d="M42 0V730H276Q341 730 391.5 711.5Q442 693 477.0 659.5Q512 626 530.5 579.5Q549 533 549 476Q549 410 517.5 352.5Q486 295 426 263L572 0H417L300 223H178V0ZM264 348Q306 348 334.5 358.5Q363 369 380.5 387.5Q398 406 405.5 430.0Q413 454 413 481Q413 537 377.5 570.0Q342 603 264 603H178V348Z"/>
+  <path transform="translate(120.76,18.59) scale(0.01120,-0.01120)" d="M221 600H26V730H553V600H357V0H221Z"/>
+  </g>
 </svg>

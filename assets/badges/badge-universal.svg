@@ -1,34 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="38" viewBox="0 0 220 38" role="img" aria-label="All Non-Samsung Devices">
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="30" viewBox="0 0 184 30" role="img" aria-label="DEVICES: ALL ANDROID">
   <defs>
-    <linearGradient id="bg_badge-universal.svg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#191B22"/>
-      <stop offset="100%" stop-color="#13141A"/>
-    </linearGradient>
-    <linearGradient id="bd_badge-universal.svg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6172F3" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#4C20EE" stop-opacity="0.45"/>
-    </linearGradient>
-    <linearGradient id="sw_badge-universal.svg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-      <animate attributeName="x1" values="-100%;150%" dur="3.6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;250%" dur="3.6s" repeatCount="indefinite"/>
-    </linearGradient>
-    <clipPath id="cp_badge-universal.svg">
-      <rect x="1" y="1" width="218" height="36" rx="18" ry="18"/>
+    <clipPath id="clip_badge_universal">
+      <rect width="184" height="30" rx="8"/>
     </clipPath>
+    <linearGradient id="bgR_badge_universal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0369A1"/>
+    </linearGradient>
+    <linearGradient id="sheen_badge_universal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
   </defs>
-  <rect x="1" y="1" width="218" height="36" rx="18" ry="18" fill="url(#bg_badge-universal.svg)" stroke="url(#bd_badge-universal.svg)" stroke-width="1.3"/>
-  <g clip-path="url(#cp_badge-universal.svg)">
-    <rect x="1" y="1" width="218" height="36" fill="url(#sw_badge-universal.svg)"/>
+  <g clip-path="url(#clip_badge_universal)">
+    <rect x="0" y="0" width="85.8" height="30" fill="#1C1F2A"/>
+    <rect x="85.8" y="0" width="100.1" height="30" fill="url(#bgR_badge_universal)"/>
+    <!-- Subtle glass shimmer sweep across accent half -->
+    <rect x="-80" y="0" width="60" height="30" fill="url(#sheen_badge_universal)" transform="skewX(-22)">
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="344 0" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Top glass rim highlight -->
+    <rect x="0.5" y="0.5" width="183" height="29" rx="7.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
   </g>
-  <g transform="translate(13, 10)" fill="none" stroke="#8098F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="9" cy="9" r="7"/><path d="M2 9h14M9 2c2 2.4 2 11.6 0 14M9 2c-2 2.4-2 11.6 0 14"/>
+  <g transform="translate(10, 7.5)"><rect x="1.5" y="0.8" width="12" height="13.4" rx="3" fill="#0284C7" fill-opacity="0.22" stroke="#38BDF8" stroke-width="1.3"/><line x1="5.2" y1="11.5" x2="9.8" y2="11.5" stroke="#38BDF8" stroke-width="1.3" stroke-linecap="round"/></g>
+  <g fill="#DCE3F1">
+  <path transform="translate(29.00,18.37) scale(0.01060,-0.01060)" d="M60 730H263Q350 730 421.0 702.0Q492 674 541.5 625.0Q591 576 618.0 509.5Q645 443 645 365Q645 287 616.5 220.0Q588 153 537.5 104.5Q487 56 417.5 28.0Q348 0 267 0H60ZM156 641V90H257Q322 90 375.0 111.0Q428 132 466.5 169.0Q505 206 526.0 256.5Q547 307 547 365Q547 424 527.0 474.5Q507 525 469.5 562.0Q432 599 377.5 620.0Q323 641 254 641Z"/>
+  <path transform="translate(36.95,18.37) scale(0.01060,-0.01060)" d="M60 730H500V638H156V412H500V320H156V93H500V0H60Z"/>
+  <path transform="translate(43.48,18.37) scale(0.01060,-0.01060)" d="M27 730H128L336 141L543 730H644L384 0H286Z"/>
+  <path transform="translate(51.29,18.37) scale(0.01060,-0.01060)" d="M68 730H165V0H68Z"/>
+  <path transform="translate(54.46,18.37) scale(0.01060,-0.01060)" d="M414 -10Q334 -10 265.5 19.5Q197 49 146.5 100.0Q96 151 67.5 219.0Q39 287 39 365Q39 445 68.5 513.5Q98 582 148.5 632.0Q199 682 267.5 711.0Q336 740 414 740Q466 740 513.5 726.5Q561 713 602.5 689.0Q644 665 678.5 631.0Q713 597 737 556L652 504Q617 569 556.0 608.0Q495 647 414 647Q355 647 304.0 625.0Q253 603 216.0 564.5Q179 526 158.0 475.0Q137 424 137 365Q137 307 158.0 256.0Q179 205 216.0 167.0Q253 129 303.5 107.0Q354 85 413 85Q501 85 563.5 127.5Q626 170 660 239L747 193Q723 148 689.0 110.5Q655 73 612.5 46.0Q570 19 520.0 4.5Q470 -10 414 -10Z"/>
+  <path transform="translate(63.31,18.37) scale(0.01060,-0.01060)" d="M60 730H500V638H156V412H500V320H156V93H500V0H60Z"/>
+  <path transform="translate(69.84,18.37) scale(0.01060,-0.01060)" d="M282 -10Q191 -10 126.5 25.5Q62 61 17 120L102 186Q135 135 179.5 108.0Q224 81 281 81Q345 81 384.0 116.5Q423 152 423 206Q423 236 409.0 257.0Q395 278 371.5 293.0Q348 308 317.5 319.0Q287 330 254 340Q217 352 180.5 367.0Q144 382 114.5 404.5Q85 427 67.0 461.0Q49 495 49 544Q49 585 66.5 621.0Q84 657 114.5 683.5Q145 710 187.5 725.0Q230 740 279 740Q360 740 414.5 711.0Q469 682 510 634L431 575Q379 654 279 654Q220 654 184.0 623.5Q148 593 148 546Q148 518 162.0 498.0Q176 478 199.0 464.0Q222 450 252.0 439.5Q282 429 314 418Q352 405 389.5 389.5Q427 374 456.5 350.0Q486 326 504.5 291.5Q523 257 523 206Q523 164 506.0 125.0Q489 86 458.0 56.0Q427 26 382.5 8.0Q338 -10 282 -10Z"/>
   </g>
-  <circle cx="204" cy="19" r="3.2" fill="#8098F9">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-    <animate attributeName="r" values="3.2;4.2;3.2" dur="2.2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="38" y="23.5" fill="#F1F4FA" font-family="'One UI Sans', 'SamsungOne', 'Samsung Sharp Sans', 'sec', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.15">All Non-Samsung Devices</text>
+  <g fill="#FFFFFF">
+  <path transform="translate(95.80,18.59) scale(0.01120,-0.01120)" d="M275 730H412L672 0H530L485 130H202L157 0H15ZM248 260H440L344 537Z"/>
+  <path transform="translate(104.20,18.59) scale(0.01120,-0.01120)" d="M42 730H178V130H445V0H42Z"/>
+  <path transform="translate(110.28,18.59) scale(0.01120,-0.01120)" d="M42 730H178V130H445V0H42Z"/>
+  <path transform="translate(119.81,18.59) scale(0.01120,-0.01120)" d="M275 730H412L672 0H530L485 130H202L157 0H15ZM248 260H440L344 537Z"/>
+  <path transform="translate(128.21,18.59) scale(0.01120,-0.01120)" d="M42 730H196L512 233V730H648V0H503L178 513V0H42Z"/>
+  <path transform="translate(136.64,18.59) scale(0.01120,-0.01120)" d="M42 730H241Q333 730 405.0 702.0Q477 674 526.5 625.0Q576 576 601.5 509.5Q627 443 627 365Q627 287 599.0 220.0Q571 153 520.5 104.5Q470 56 400.0 28.0Q330 0 247 0H42ZM178 604V126H231Q291 126 339.0 144.0Q387 162 420.5 194.5Q454 227 472.5 270.5Q491 314 491 365Q491 418 475.0 461.5Q459 505 426.0 537.0Q393 569 343.0 586.5Q293 604 225 604Z"/>
+  <path transform="translate(144.59,18.59) scale(0.01120,-0.01120)" d="M42 0V730H276Q341 730 391.5 711.5Q442 693 477.0 659.5Q512 626 530.5 579.5Q549 533 549 476Q549 410 517.5 352.5Q486 295 426 263L572 0H417L300 223H178V0ZM264 348Q306 348 334.5 358.5Q363 369 380.5 387.5Q398 406 405.5 430.0Q413 454 413 481Q413 537 377.5 570.0Q342 603 264 603H178V348Z"/>
+  <path transform="translate(151.83,18.59) scale(0.01120,-0.01120)" d="M395 -10Q317 -10 249.0 19.5Q181 49 130.5 99.5Q80 150 51.0 218.5Q22 287 22 365Q22 443 51.0 511.0Q80 579 130.5 630.0Q181 681 249.0 710.5Q317 740 395 740Q473 740 541.0 710.5Q609 681 660.0 630.0Q711 579 740.0 511.0Q769 443 769 365Q769 287 740.0 218.5Q711 150 660.0 99.5Q609 49 541.0 19.5Q473 -10 395 -10ZM395 124Q445 124 488.5 143.0Q532 162 564.5 194.5Q597 227 615.5 271.0Q634 315 634 365Q634 415 615.5 459.0Q597 503 564.5 535.5Q532 568 488.5 587.0Q445 606 395 606Q345 606 301.5 587.0Q258 568 226.0 535.5Q194 503 175.5 459.0Q157 415 157 365Q157 315 175.5 271.0Q194 227 226.0 194.5Q258 162 301.5 143.0Q345 124 395 124Z"/>
+  <path transform="translate(161.38,18.59) scale(0.01120,-0.01120)" d="M47 730H183V0H47Z"/>
+  <path transform="translate(164.66,18.59) scale(0.01120,-0.01120)" d="M42 730H241Q333 730 405.0 702.0Q477 674 526.5 625.0Q576 576 601.5 509.5Q627 443 627 365Q627 287 599.0 220.0Q571 153 520.5 104.5Q470 56 400.0 28.0Q330 0 247 0H42ZM178 604V126H231Q291 126 339.0 144.0Q387 162 420.5 194.5Q454 227 472.5 270.5Q491 314 491 365Q491 418 475.0 461.5Q459 505 426.0 537.0Q393 569 343.0 586.5Q293 604 225 604Z"/>
+  </g>
 </svg>
