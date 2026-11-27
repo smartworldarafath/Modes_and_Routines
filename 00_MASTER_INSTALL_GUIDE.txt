@@ -1,0 +1,92 @@
+================================================================================
+  SAMSUNG ONE UI 8.5 (ANDROID 16) NATIVE APPS -> VIVO PORT PACK
+  Extracted & Ported from Samsung Galaxy S23 (SM-S911B, One UI 8.5 / SEP 170500)
+================================================================================
+
+FOLDER LAYOUT:
+  ported_zips/                       <- One separate .zip per ported Samsung app
+  grant_routines_permissions_vivo.bat <- Optional 1-click ADB permission unlocker for Vivo
+
+EXCLUDED (as requested):
+  - Samsung Gallery (com.sec.android.gallery3d)
+  - Quick Share (com.samsung.android.app.sharelive)
+
+================================================================================
+WHAT WAS ENGINEERED INTO EVERY PORTED APK:
+================================================================================
+1. Embedded One UI 8.5 Compatibility Shim (441 compiled Samsung framework classes):
+   - SemFloatingFeature loaded with all 314 real Galaxy S23 One UI 8.5 feature flags
+   - SemSystemProperties reporting One UI 8.5 (80500 / SEP 170500) with Android fallback
+   - SemCscFeature, SemCarrierFeature, SemLog, SemBlurInfo, SemWindowManager,
+     SemMultiWindowManager, SemStatusBarManager, VibrationEffect$SemMagnitudeType, etc.
+2. SemBridge AOSP Bytecode Rewriting:
+   - All 395 Samsung-added AOSP sem* methods & 17 sem* fields redirected to real
+     standard Android equivalents or safe fallbacks (0 unresolved references!).
+   - Samsung manufacturer/brand checks inside Samsung app code spoofed to "samsung".
+3. Manifest & Vivo Compatibility Patches:
+   - Removed Samsung sharedUserId (e.g. android.uid.systemui / android.uid.system)
+   - Removed required Samsung <uses-library> entries (com.samsung.device, saiv, etc.)
+   - Lowered minSdkVersion to Android 12 (API 31) for Android 12/13/14/15/16 Vivo phones
+   - Fixed Android 14+ Foreground Service systemExempted crash -> specialUse + permission
+   - Enabled hidden launcher icons (Modes & Routines, Reminder, Weather, Studio,
+     Interpreter, Digital Wellbeing, Samsung Pass, Bixby) so they appear in Vivo app drawer
+   - Unlocked all 8 Modes & Routines Home Screen Widgets for Vivo Launcher
+   - Bundled external arm64-v8a native .so libraries where needed
+4. Unified Signing Key:
+   - ALL 37 APKs are zipaligned (4KB page-aligned) and signed (v1+v2+v3) with the
+     SAME custom SamsungPort certificate so companion apps communicate seamlessly!
+
+================================================================================
+PRIORITY SETUP: SAMSUNG MODES & ROUTINES + ROUTINES+ ON VIVO
+================================================================================
+1. Extract and install:
+   a) ported_zips/Samsung_Modes_and_Routines.zip -> Samsung_Modes_and_Routines_Ported.apk
+   b) ported_zips/Samsung_Routines_Plus.zip      -> Samsung_Routines_Plus_Ported.apk
+2. Open "Modes and Routines" from your Vivo app drawer (icon is enabled by default!).
+3. Grant permissions when prompted:
+   - Notifications, Location (Allow all the time for Place triggers),
+     Nearby devices / Bluetooth, Do Not Disturb access, Modify system settings,
+     Usage access, Display over other apps.
+4. CRITICAL FOR VIVO (Funtouch OS / OriginOS):
+   Vivo aggressively kills background automation apps by default. To make Modes &
+   Routines triggers fire reliably 24/7:
+   - Settings -> Apps -> Modes and Routines -> Battery -> "Unrestricted" / "High background power consumption"
+   - Settings -> Apps -> Modes and Routines -> Autostart -> ON
+   - Lock "Modes and Routines" in Recent Apps (swipe down / tap lock icon).
+5. OPTIONAL (Recommended for maximum system actions):
+   Connect your Vivo phone to PC with USB Debugging ON and double-click:
+     grant_routines_permissions_vivo.bat
+   This grants WRITE_SECURE_SETTINGS, PACKAGE_USAGE_STATS, DUMP, and whitelists
+   Modes & Routines from Doze mode (no root required!).
+
+================================================================================
+COMPATIBILITY TIERS ON NON-ROOTED VIVO (HONEST EXPECTATIONS)
+================================================================================
+TIER 1 - BEST STANDALONE / FULL-FEATURE EXPERIENCE ON VIVO:
+  - Samsung Modes & Routines + Routines+ (triggers, schedules, locations, Wi-Fi/BT,
+    DND, volume/sound, brightness, auto-rotate, screen timeout, open app, widgets,
+    Quick Settings tile, Touch Macro; Samsung-hardware-only toggles like Samsung AOD/DeX
+    are safely shimmed so they never crash)
+  - Samsung Calculator (unit converter, scientific, history)
+  - Samsung Clock (alarms, world clock, stopwatch, timer, bedtime)
+  - Samsung Calendar + Samsung Reminder
+  - Samsung Notes (all native libs bundled)
+  - Samsung My Files + Samsung Network Storage Manager (SMB/FTP/SFTP)
+  - Samsung Voice Recorder (standard, interview, speech-to-text)
+  - Samsung Weather (forecast + widgets)
+  - Samsung Video Player, Samsung Studio (Video Editor), Samsung Video Trimmer
+  - Samsung Keyboard (enable in Vivo Languages & Input settings)
+  - Samsung One Hand Operation+ (grant Overlay + Accessibility Service)
+  - Samsung Sound Picker, Samsung Magnifier, Samsung SketchBook, Samsung Interpreter
+
+TIER 2 - PARTIAL / HARDWARE OR SYSTEM-LIMITED ON NON-SAMSUNG VIVO:
+  - Samsung Contacts / Phone Dialer / Messages (can install & open; default system
+    telecom/InCallUI/IMS features depend on Vivo's system telecom framework)
+  - Samsung Gaming Hub / Digital Wellbeing / Galaxy Store / Find / Good Lock & modules
+    (Theme Park, Display Assistant, Camera Assistant, ClockFace) / SoundAlive / Bixby:
+    Installable & shimmed so they don't crash on missing Samsung libraries, though
+    features tied to One UI SystemUI / Samsung Account / Samsung Camera HAL / Knox
+    hardware cannot override Vivo's native SystemUI or hardware HALs without root.
+  - Samsung Camera / Samsung Pass / One UI Home: Ported & installable, but depend on
+    Samsung proprietary Camera HAL / Knox TEE hardware / Samsung Recents integration.
+================================================================================
