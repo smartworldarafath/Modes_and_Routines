@@ -1,0 +1,24 @@
+# Signing keystores, private keys & environment secrets (NEVER commit)
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+
+# Raw pulls, framework dumps, intermediate build state & caches
+/raw_apks/
+/framework/
+/work/
+__pycache__/
+*.pyc
+*.class
+*.apk
+*.log
+
+# Track only Modes & Routines and Routines+ release archives (<50 MB)
+/ported_zips/*
+!/ported_zips/Samsung_Modes_and_Routines.zip
+!/ported_zips/Samsung_Routines_Plus.zip
