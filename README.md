@@ -1,150 +1,196 @@
 <div align="center">
 
-<img src="assets/app_icon.png" width="112" height="112" alt="Samsung Modes and Routines App Icon" />
+<img src="assets/app_icon.png" width="112" alt="Samsung Modes & Routines" />
 
-# Samsung Modes & Routines
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/badges/title-dark.svg" />
+    <img src="assets/badges/title-light.svg" alt="Samsung Modes & Routines" />
+  </picture>
+</h1>
 
-<img src="assets/badges/hero-title.svg" width="680" alt="Samsung Modes and Routines - One UI 9 Port Optimized for Non-Samsung Android" />
-
-<br/>
-
-<img src="assets/badges/badge-oneui9.svg" alt="One UI 9 Port" />&nbsp;
-<img src="assets/badges/badge-android.svg" alt="Android 12 to 16+" />&nbsp;
-<img src="assets/badges/badge-noroot.svg" alt="No Root Required" />&nbsp;
-<img src="assets/badges/badge-universal.svg" alt="All Non-Samsung Devices" />&nbsp;
-<img src="assets/badges/badge-routinesplus.svg" alt="Routines+ Included" />
+<a href="#overview"><img src="assets/badges/badge-oneui9.svg" alt="One UI 9 Port" /></a>
+<a href="#compatibility-matrix"><img src="assets/badges/badge-android.svg" alt="Android 12 to 16+" /></a>
+<a href="#setup-and-permissions"><img src="assets/badges/badge-noroot.svg" alt="Root Not Required" /></a>
+<a href="#how-every-feature-works"><img src="assets/badges/badge-universal.svg" alt="All Non-Samsung Android Devices" /></a>
+<a href="#routines-extensions-and-widgets"><img src="assets/badges/badge-routinesplus.svg" alt="Routines+ Included" /></a>
 
 </div>
+
+<br />
+
+<img src="assets/banner-showcase.png" alt="Samsung Modes & Routines One UI 9 interface showcase" width="100%" />
+
+<br />
+
+## Overview
+
+**Samsung Modes & Routines** is ported from **Samsung One UI 9** and optimized to run on **all non-Samsung Android devices** running **Android 12 through Android 16+** without requiring root access.
+
+Samsung's stock automation app relies heavily on Galaxy-only framework services, system-signed permissions, and Samsung account hooks that crash immediately on Pixel, Vivo, OriginOS, Xiaomi HyperOS, Oppo ColorOS, Nothing OS, OnePlus OxygenOS, and custom AOSP ROMs. This port replaces those missing platform hooks with pure standard Android equivalents inside a self-contained compatibility layer, preserves the **One UI 9** interface geometry (`26dp` rounded card corners across `If` and `Then` pickers, smooth instant search filtering, and live status bars), and unlocks **Routines+**, **Quick Settings Tiles**, and **Home Screen Widgets** for universal devices.
+
+<br />
+
+<img src="assets/banner-overview.png" alt="Modes & Routines overview with If triggers and Then actions" width="100%" />
 
 ---
 
-<div align="center">
-  <img src="assets/badges/sec-overview.svg" width="840" alt="One UI 9 Port Architecture and Cross-Device Optimization" />
-</div>
+## Highlights
 
-This project ports **Samsung Modes & Routines** (along with its companion **Routines+** plugin) directly from **Samsung One UI 9** and deeply optimizes the entire application package so it installs and runs reliably on **all non-Samsung Android devices** running Android 12 through Android 16+ without requiring root access.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-### How the Port & Cross-Device Optimization Works
+### Condition Engine
+- Time, alarm, calendar, and sleep schedule triggers
+- Foreground app launch and exit detection via Usage Access
+- Battery level, charging state, and power-saving state monitors
+- Wi-Fi SSID, connection state, Bluetooth, NFC, and GPS geofencing
+- Multi-condition `If` stacking with zero Samsung framework crashes
 
-1. **System Framework Compatibility Layer**:
-   On Samsung Galaxy devices, Modes & Routines calls hundreds of One UI system hooks that do not exist on AOSP, Pixel, Vivo (OriginOS / FuntouchOS), Xiaomi (HyperOS), OPPO / OnePlus / Realme (ColorOS / OxygenOS), Nothing OS, or Motorola phones. Every proprietary OS call is intercepted at bytecode level and redirected either to standard Android platform APIs or lightweight compatibility runtimes so the app never crashes due to missing vendor frameworks.
-2. **One UI Rounded Card UI Engine**:
-   Samsung's grouped settings cards use proprietary view corner APIs that render as sharp 90-degree rectangles on standard Android. A native hardware-accelerated view-outline engine dynamically resolves the exact One UI `26dp` corner radius and applies smooth top, bottom, and full squircle-style card rounding across `If`, `Then`, and Search views.
-3. **Search & UI-Thread Speed Optimization**:
-   Original builds perform repeated package icon queries, intent resolutions, accessibility announcements on hidden badges, and heavy list move-diff calculations directly on the main UI thread during typing. These paths have been patched with bounded in-memory icon and intent caching, linear list diffing, and guarded accessibility dispatch so `If` and `Then` search stays smooth across large app libraries.
-4. **Android 12–16 Portability & Shared Signing**:
-   System-only user IDs (`sharedUserId`) and Samsung vendor `<uses-library>` requirements are removed, Android 14+ foreground service types are updated for modern Android compliance, all launcher icons and Home Screen widgets are unlocked for third-party launchers, and both **Modes & Routines** and **Routines+** share the same signing certificate so companion plugin communication works seamlessly.
+</td>
+<td width="33%" valign="top">
+
+### Action Automation
+- Independent Media, Ring, Notification, and Alarm volume control
+- Adaptive display brightness, screen timeout, and auto-rotate switching
+- Full Do Not Disturb policy management and custom allow-lists
+- App launching, media playback commands, and split-screen flows
+- Spoken notifications, Edge-style pop-ups, and system Accessibility actions
+
+</td>
+<td width="33%" valign="top">
+
+### One UI 9 & Extensions
+- Native **One UI 9** `26dp` rounded box styling in `If` and `Then` sheets
+- Smooth non-freezing live search with in-memory package icon caching
+- **Routines+** touch macros, hardware button combos, and quick controls
+- Interactive **Home Screen Widgets** and Quick Settings tile toggles
+- Clean local storage and exportable routine definitions without cloud lock-in
+
+</td>
+</tr>
+</table>
 
 ---
 
-<div align="center">
-  <img src="assets/badges/sec-triggers.svg" width="840" alt="If - Triggers and How Every Condition Works" />
-</div>
+## Status Legend
 
-Every **If** condition monitors real device events using standard Android services and compatibility listeners so routines activate automatically on any non-Samsung phone:
+| Badge | Meaning |
+| :--- | :--- |
+| <img src="assets/badges/status-working.svg" alt="Working" /> | Works reliably on standard non-root Android 12–16+ devices once required runtime permissions are granted. |
+| <img src="assets/badges/status-os-blocked.svg" alt="OS Limited" /> | Restricted by modern AOSP / Android 10–16 security rules for third-party non-privileged apps (root or ADB/system privilege needed). |
+| <img src="assets/badges/status-samsung-only.svg" alt="Samsung HW" /> | Depends on closed Samsung Galaxy firmware, proprietary vendor services, or Samsung hardware accessories unavailable elsewhere. |
 
-| Trigger Feature | Status | How It Works Under the Hood |
+---
+
+## How Every Feature Works
+
+### `If` Condition Engine (Triggers)
+
+Each `If` trigger listens for standard Android system broadcasts or polls lightweight OS managers locally without needing Samsung system privileges:
+
+| Category | Trigger | Status | How It Works on Non-Samsung Android |
+| :--- | :--- | :---: | :--- |
+| **Time & Schedule** | Specific time, Time period, Sleeping, Wake up | <img src="assets/badges/status-working.svg" alt="Working" /> | Uses standard `AlarmManager` exact alarms and time-window schedulers to start and reverse routines automatically. |
+| **App Activity** | App opened, App closed | <img src="assets/badges/status-working.svg" alt="Working" /> | Monitors foreground package changes through Android **Usage Access** and local Accessibility window-state events with cached app icon lookups so scrolling and searching stay fluid. |
+| **Battery & Power** | Battery level threshold, Charging status, Fast charging | <img src="assets/badges/status-working.svg" alt="Working" /> | Reads live battery percentage, plug type (AC, USB, wireless), and thermal/power broadcasts directly from the Android battery sticky intent. |
+| **Connections** | Wi-Fi network connected, Wi-Fi strength, Bluetooth device, NFC tag, Airplane mode | <img src="assets/badges/status-working.svg" alt="Working" /> | Subscribes to standard `ConnectivityManager` callbacks, bonded Bluetooth profile state broadcasts, and foreground/background NFC intent dispatchers. |
+| **Location & Movement** | Arriving at or leaving a Place | <img src="assets/badges/status-working.svg" alt="Working" /> | Maps One UI geofence requests directly onto Google Play Services / Android Location Fused APIs (`LocationManager` + Geofencing fallback) with background location permission. |
+| **Notifications & Calls** | Notification received (app / keyword filter), Incoming call | <img src="assets/badges/status-working.svg" alt="Working" /> | Uses standard Android **Notification Listener** access and `TelephonyCallback` / call state observers to match sender apps or keywords and trigger actions immediately. |
+| **Manual & Mode State** | Start manually, Mode active | <img src="assets/badges/status-working.svg" alt="Working" /> | Triggers directly on user tap, Home Screen Widget press, Quick Settings tile toggle, or activation of another local Mode card. |
+
+---
+
+### `Then` Action Engine (Execution)
+
+When a routine's `If` conditions match, the execution engine dispatches standard Android APIs cleanly and restores previous states automatically when the routine ends:
+
+| Category | Action | Status | How It Works on Non-Samsung Android |
+| :--- | :--- | :---: | :--- |
+| **Sounds & Vibration** | Sound mode (Sound / Vibrate / Mute), Ring, Media, Notification, Alarm & System volumes | <img src="assets/badges/status-working.svg" alt="Working" /> | Drives Android `AudioManager` stream levels and ringer mode APIs directly while storing the prior baseline to revert cleanly on exit. |
+| **Display & Layout** | Brightness level, Screen timeout, Auto-rotate / Portrait / Landscape, Navigation bar hints | <img src="assets/badges/status-working.svg" alt="Working" /> | Updates standard `Settings.System` display keys after **Modify system settings** permission is granted by the user. |
+| **Notifications & Focus** | Do Not Disturb, Custom Focus exceptions, Beep once, Vibration alert, Spoken Text-to-Speech | <img src="assets/badges/status-working.svg" alt="Working" /> | Controls `NotificationManager` interruption filters via **Do Not Disturb Access** and feeds voice alerts through Android's installed TTS engine. |
+| **Apps & Playback** | Open app, Launch app pair, Play/Pause/Skip media | <img src="assets/badges/status-working.svg" alt="Working" /> | Resolves launch intents through an in-memory cached package resolver and sends media transport key events via `AudioManager` / `MediaSession`. |
+| **System Navigation** | Home, Back, Recents, Take screenshot, Open Quick Panel | <img src="assets/badges/status-working.svg" alt="Working" /> | Dispatched natively via Android's **Accessibility Service** global actions on Android 12–16+ without needing root. |
+| **Wait & Sequencing** | Wait before next action, Confirm before next action | <img src="assets/badges/status-working.svg" alt="Working" /> | Runs asynchronously in the local routine foreground service using non-blocking timers and interactive notification prompts. |
+
+---
+
+### Routines+, Extensions and Widgets
+
+**Routines+** (Samsung's Good Lock automation module) and companion surfaces are integrated directly into this release so users do not need the Samsung Galaxy Store or Good Lock container:
+
+- **Touch Macros**: Records and replays coordinate tap/swipe sequences on screen through the standard Android Accessibility gesture API (`dispatchGesture`), allowing multi-step UI automation inside third-party apps.
+- **Button Actions**: Intercepts hardware volume key patterns (press & hold, double press) inside Accessibility key filters to trigger any routine cleanly.
+- **Quick Controls & Widgets**: Full One UI-styled 1x1, 2x2, and multi-routine Home Screen widgets render properly on stock OEM launchers (Pixel Launcher, OriginOS, HyperOS, Nova, Lawnchair) with synced toggle state.
+- **Quick Settings Tiles**: System Quick Settings tile exposes one-tap access to Modes or quick routine triggers directly from the notification shade.
+- **Instant Live Search & Smooth Scrolling**: The `If` and `Then` pickers pre-cache resolved app labels and icons so typing queries inside picker search bars never stalls the UI thread.
+
+---
+
+## Why Some Features Do Not Work on Non-Samsung Android
+
+This port aims for full honesty: **no app running without root or Samsung system firmware can bypass hard Android OS sandbox boundaries or emulate closed Galaxy hardware.** Features that fail or only partially open fall into two exact categories:
+
+### 1. Restricted by Modern Android OS Security Rules (Android 10–16+ Non-Root)
+
+| Feature | Status | Why Android Blocks It Without Root / System Signature |
 | :--- | :---: | :--- |
-| **Time & Schedule (`Specific time`, `Time period`)** | <img src="assets/badges/status-working.svg" alt="Working" /> | Uses standard Android exact/inexact alarms and time-window schedulers to trigger and reverse routines on selected days and hours. |
-| **App Opened** | <img src="assets/badges/status-working.svg" alt="Working" /> | A lightweight background watcher polls Android's standard Usage Access event stream (`PACKAGE_USAGE_STATS`) at short intervals to detect when selected apps enter or leave the foreground. |
-| **Game Is Being Played** | <img src="assets/badges/status-working.svg" alt="Working" /> | Evaluates foreground app switches against standard Android application category flags (`CATEGORY_GAME` / game manifest metadata) and active game package properties to recognize games automatically. |
-| **Battery Level & Charging Status** | <img src="assets/badges/status-working.svg" alt="Working" /> | Registers standard Android battery state receivers and dynamically translates AOSP plug types (AC, USB, Wireless) and charge percentages into the exact event structure expected by Modes & Routines. |
-| **Place / Location** | <img src="assets/badges/status-working.svg" alt="Working" /> | Bridges One UI geofence descriptors to standard Android Location Services, dispatching pending-intent enter/exit transitions when you arrive at or leave saved coordinates. |
-| **Notification Received** | <img src="assets/badges/status-working.svg" alt="Working" /> | Operates natively through Android's standard `NotificationListenerService`, allowing rules to filter incoming notifications by source application and keyword text. |
-| **Incoming Call / Call State** | <img src="assets/badges/status-working.svg" alt="Working" /> | Listens to standard Android telephony call-state events to trigger actions while ringing or during active calls. |
-| **Wi-Fi Connected & Network Match** | <img src="assets/badges/status-working.svg" alt="Working" /> | Monitors standard Android connectivity callbacks and SSID matching via Wi-Fi state and Location permissions. |
-| **Bluetooth Device Connected** | <img src="assets/badges/status-working.svg" alt="Working" /> | Listens to standard Android Bluetooth ACL connect/disconnect broadcasts and reads device names/aliases via standard `BluetoothDevice` APIs. |
-| **Start Manually & Mode Active** | <img src="assets/badges/status-working.svg" alt="Working" /> | Internal routine state engine triggers one-tap manual routines, widgets, or chained routines whenever a Mode turns on or off. |
+| **Close an app** | <img src="assets/badges/status-os-blocked.svg" alt="OS Limited" /> | The app picker opens and displays installed apps, and the engine requests standard background process termination. However, starting with **Android 14–16+**, the OS restricts third-party apps from force-stopping other apps' cached or background processes (`FORCE_STOP_PACKAGES` / `KILL_ALL_BACKGROUND_PROCESSES` are `signature|privileged` system permissions only). |
+| **Wi-Fi On / Off Toggle** | <img src="assets/badges/status-os-blocked.svg" alt="OS Limited" /> | Since **Android 10 (API 29)**, `WifiManager.setWifiEnabled()` silently returns `false` and is blocked by the OS for all standard user-installed apps. Reading Wi-Fi connection state (`If Wi-Fi connected`) works, but silently toggling the radio off/on requires privileged system access. |
+| **Bluetooth On / Off Toggle** | <img src="assets/badges/status-os-blocked.svg" alt="OS Limited" /> | Starting on **Android 13 (API 33)**, `BluetoothAdapter.enable()` / `disable()` was removed for third-party non-privileged apps. Detecting bonded Bluetooth devices (`If Bluetooth device`) works normally. |
+| **Mobile Data & Portable Hotspot** | <img src="assets/badges/status-os-blocked.svg" alt="OS Limited" /> | Toggling cellular radios (`MODIFY_PHONE_STATE`) and soft-AP tethering (`TETHER_PRIVILEGED`) are locked exclusively to carrier/system-signed telephony apps across all AOSP builds. |
+| **Force Dark Mode & Secure System Toggles** | <img src="assets/badges/status-os-blocked.svg" alt="OS Limited" /> | Writing global `Settings.Secure` flags (System Dark Theme override, Location GPS master switch, Airplane Mode, Power Saving mode) requires `WRITE_SECURE_SETTINGS` (unavailable at runtime unless manually granted via ADB) or system-level signature privileges. |
 
 ---
 
-<div align="center">
-  <img src="assets/badges/sec-actions.svg" width="840" alt="Then - Actions and How Every Task Executes" />
-</div>
+### 2. Exclusive to Samsung Hardware & Proprietary One UI Services
 
-Every supported **Then** action translates One UI execution requests into native Android system settings, audio manager calls, or built-in replacement pickers:
-
-| Action Feature | Status | How It Works Under the Hood |
+| Feature | Status | Why It Cannot Function Outside Galaxy Firmware |
 | :--- | :---: | :--- |
-| **Sound Mode & Volume (`Sound`, `Vibrate`, `Mute`)** | <img src="assets/badges/status-working.svg" alt="Working" /> | Replaced Samsung's external Settings activity with a dedicated local configuration screen and execution handler. Applies `AudioManager` ringer mode changes alongside independent Ringtone, Notification, Media, and System volume percentages (with Do Not Disturb policy restore support on exit). |
-| **Media Volume** | <img src="assets/badges/status-working.svg" alt="Working" /> | Dedicated local volume slider UI and execution handler maps your chosen percentage cleanly to Android's hardware `STREAM_MUSIC` index range. |
-| **Do Not Disturb (DND)** | <img src="assets/badges/status-working.svg" alt="Working" /> | Creates and toggles automatic interruption rules through Android's standard `NotificationManager` Zen policy APIs once DND access is granted. |
-| **Font Size** | <img src="assets/badges/status-working.svg" alt="Working" /> | Resolves the 7-step scaling array cleanly and writes your chosen scale directly to Android's standard `Settings.System.FONT_SCALE`, restoring the previous scale when the routine ends. |
-| **Screen Zoom / Display Density** | <img src="assets/badges/status-working.svg" alt="Working" /> | Invokes Android's standard `WindowManager` display density interface for the active user to scale UI DPI up or down dynamically, and clears the override to restore default DPI on reversal. |
-| **Screen Orientation / Auto-Rotate** | <img src="assets/badges/status-working.svg" alt="Working" /> | Modifies Android's `ACCELEROMETER_ROTATION` and `USER_ROTATION` settings when active and cleanly restores the prior rotation lock state when the routine finishes. |
-| **Open an App / Open an App Pair** | <img src="assets/badges/status-working.svg" alt="Working" /> | Uses cached standard `PackageManager` launcher intents and multi-window launch flags to start apps or split-screen pairs smoothly. |
-| **Change Lock Screen Shortcuts** | <img src="assets/badges/status-working.svg" alt="Working" /> | Opens the built-in shortcut app picker backed by standard installed-app query results. |
-| **Change Wallpaper** | <img src="assets/badges/status-working.svg" alt="Working" /> | Applies Home and Lock screen images directly via Android's standard `WallpaperManager`. |
-| **Wi-Fi Network Selection Picker** | <img src="assets/badges/status-working.svg" alt="Working" /> | Provides a clean standalone Wi-Fi selector UI displaying live `WifiManager` scan results alongside manual SSID entry. |
-| **Color Correction / Grayscale** | <img src="assets/badges/status-working.svg" alt="Working" /> | Bridges color saturation requests to Android's standard Accessibility display daltonizer (`Settings.Secure`) once secure settings permission is granted via ADB. |
-| **Screen Brightness & Screen Timeout** | <img src="assets/badges/status-working.svg" alt="Working" /> | Modifies standard `Settings.System` screen brightness and screen-off timeout duration via `WRITE_SETTINGS` permission. |
-| **Notification / Quick Settings Shade Control** | <img src="assets/badges/status-working.svg" alt="Working" /> | Invokes standard Android status bar expansion/collapse actions where allowed by the host ROM. |
+| **Galaxy Buds, Watch & S Pen Actions** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung HW" /> | Ambient Sound / ANC switching, Watch Theater mode, and S Pen Air Actions communicate through closed Samsung accessory services, proprietary BLE GATT extensions, and Samsung Wacom digitizer kernel drivers not present on non-Samsung phones. |
+| **Edge Lighting & Galaxy AOD Styles** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung HW" /> | Samsung Edge Lighting effects and Always-On Display clock/widget styles are rendered inside Samsung's customized `SystemUI` and `AOD_Service` packages; third-party OEM launchers and lock screens (Pixel, OriginOS, HyperOS) do not expose compatible overlay hooks. |
+| **Bixby Commands & Good Lock MultiStar** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung HW" /> | Voice macros and system multi-window hooks dispatch intents to Samsung's Bixby Voice service and proprietary One UI WindowManager extensions that do not exist on standard Android devices. |
+| **SmartThings Local Hub & Samsung Cloud** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung HW" /> | Automated backup, cross-device routine continuation, and native device-to-device control rely on Samsung Account system authenticators and One UI Continuity daemons stripped from non-Samsung ROMs. |
+| **Game Booster & Proprietary Camera Modes** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung HW" /> | Per-game thermal/FPS tuning and Galaxy camera hardware switches hook Samsung vendor HAL properties absent on Snapdragon/Dimensity/Tensor reference ROMs from other OEMs. |
 
 ---
 
-<div align="center">
-  <img src="assets/badges/sec-extensions.svg" width="840" alt="Routines+, Widgets and Quick Settings Tile" />
-</div>
+## Setup and Permissions
 
-- **Samsung Routines+ Companion Plugin** (<img src="assets/badges/status-working.svg" alt="Working" />): Ported and signed with the identical release key as **Modes & Routines** so both packages pass signature-level IPC verification. Enables extended triggers/actions such as **Touch Macro** playback and advanced routine integrations on non-Samsung phones.
-- **Home Screen Widgets (All 8 Unlocked)** (<img src="assets/badges/status-working.svg" alt="Working" />): Samsung normally hides routine widgets from non-Samsung launchers. All 8 widget providers are enabled so you can place one-tap Mode/Routine shortcuts directly on any third-party launcher home screen.
-- **Quick Settings Tile** (<img src="assets/badges/status-working.svg" alt="Working" />): Exposes a native Android Quick Settings tile so you can toggle Modes directly from your notification panel without opening the app.
-
----
-
-<div align="center">
-  <img src="assets/badges/sec-limitations.svg" width="840" alt="Unsupported Features and Exact Technical Reasons" />
-</div>
-
-Because this port runs **without root** on **non-Samsung Android firmware**, Android's OS security model and missing vendor hardware frameworks physically prevent certain actions from executing. Every non-working feature and the exact reason why is documented below:
-
-| Feature | Category | Why It Cannot Work on Non-Root / Non-Samsung Android |
-| :--- | :---: | :--- |
-| **Close an App (Force-Stop Background Apps)** | <img src="assets/badges/status-os-blocked.svg" alt="OS Blocked" /> | Starting in **Android 14–16**, Android's process sandbox blocks any non-root third-party app from killing or force-stopping other apps' background processes. The required `FORCE_STOP_PACKAGES` and `KILL_ALL_BACKGROUND_PROCESSES` permissions are strictly `signature\|privileged` and can only be exercised by the ROM's built-in system apps, `adb shell`, or root. |
-| **Turn Wi-Fi On / Off Automatically (Android 10+)** | <img src="assets/badges/status-os-blocked.svg" alt="OS Blocked" /> | Since **Android 10 (API 29)**, Google permanently restricted `WifiManager.setWifiEnabled()` for all apps targeting modern SDK levels. Programmatic Wi-Fi toggling requires `NETWORK_SETTINGS` (`signature\|privileged`), which non-system user apps cannot hold without root or device-owner status. |
-| **Turn Bluetooth On / Off Automatically (Android 13+)** | <img src="assets/badges/status-os-blocked.svg" alt="OS Blocked" /> | Since **Android 13 (API 33)**, direct silent `BluetoothAdapter.enable()` / `disable()` toggles were locked behind `BLUETOOTH_PRIVILEGED` on modern Android builds. |
-| **Mobile Data & Mobile Hotspot / Tethering Toggle** | <img src="assets/badges/status-os-blocked.svg" alt="OS Blocked" /> | Enabling or disabling cellular data (`MODIFY_PHONE_STATE`) and Wi-Fi Hotspot (`TETHER_PRIVILEGED`) requires carrier/platform system signatures that Android does not grant to sideloaded apps or via ADB. |
-| **Force Dark Mode** | <img src="assets/badges/status-os-blocked.svg" alt="OS Blocked" /> | Changing system-wide `UiModeManager` night mode across Android requires `MODIFY_DAY_NIGHT_MODE`, a protected system-only permission on Android 14–16 (unless the host OEM explicitly exposes an unprivileged setting key). |
-| **Always On Display (AOD), Edge Lighting & Lock Screen Clock Styles** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung Only" /> | Directly binds to One UI `SystemUI` and Samsung display controller services. Third-party ROMs (OriginOS, HyperOS, ColorOS, Pixel UI) use their own lockscreen/AOD implementations that cannot be controlled by Samsung's package. |
-| **Samsung DeX, Knox Secure Folder & S Pen Air Actions** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung Only" /> | Rely on proprietary Samsung kernel drivers, Knox Trusted Execution Environment (TEE) hardware keys, and Wacom/S Pen digitizer HALs absent on non-Samsung devices. |
-| **Samsung Account Cloud Sync, Bixby & Smart Suggestions AI Search** | <img src="assets/badges/status-samsung-only.svg" alt="Samsung Only" /> | Require Galaxy system services (`Samsung Experience Service`, `Bixby`, `Smart Suggestions`) and privileged cross-app content providers not present outside One UI ROMs. |
+1. **Install the APK**: Sideload the built `Modes & Routines` universal APK on any Android 12–16+ device. No root, Magisk module, or LSPosed installation is needed.
+2. **Grant Core Permissions on First Launch**:
+   - **Usage Access** *(Settings -> Apps -> Special access -> Usage access)*: Required for `App opened` / `App closed` triggers.
+   - **Modify System Settings**: Required for Brightness, Screen Timeout, and Auto-Rotate actions.
+   - **Do Not Disturb Access**: Required for Sound Mode, Mute, and Focus Mode actions.
+   - **Accessibility Service** *(Optional but recommended)*: Enables Global Navigation actions (`Back`, `Home`, `Take screenshot`), **Routines+ Touch Macros**, and hardware button triggers.
+   - **Notifications & Notification Listener**: Required for notification-keyword triggers and spoken alerts.
+3. **Disable Battery Optimization on Strict OEM ROMs**:
+   - **OriginOS / Funtouch OS (Vivo)**: *App Info -> Battery -> High background power consumption -> Allow*, and enable **Autostart**.
+   - **HyperOS / MIUI (Xiaomi / Poco)**: *App Info -> Battery saver -> No restrictions*, and enable **Autostart**.
+   - **ColorOS / OxygenOS / Realme UI**: *Battery usage -> Allow background activity*, and lock the card in Recents if your ROM aggressively kills background services.
+4. *(Optional ADB Unlock for Advanced Toggles)*: Users who want system-level `Dark mode` or `Location` toggles without root can grant `WRITE_SECURE_SETTINGS` once over USB debugging:
+   ```bash
+   adb shell pm grant com.samsung.android.app.routines android.permission.WRITE_SECURE_SETTINGS
+   ```
 
 ---
 
-<div align="center">
-  <img src="assets/badges/sec-install.svg" width="840" alt="Installation, OEM Background Setup and Build Pipeline" />
-</div>
+## Project Layout
 
-### 1. Install the Ported APKs
-Download both release archives from [`ported_zips/`](ported_zips):
-1. Extract and install [`ported_zips/Samsung_Modes_and_Routines.zip`](ported_zips/Samsung_Modes_and_Routines.zip) (`Samsung_Modes_and_Routines_Ported.apk`)
-2. Extract and install [`ported_zips/Samsung_Routines_Plus.zip`](ported_zips/Samsung_Routines_Plus.zip) (`Samsung_Routines_Plus_Ported.apk`)
-
-### 2. Grant Runtime & Background Permissions
-Open **Modes & Routines** once and allow Location (`Allow all the time` for Place triggers), Usage Access (for `App opened` & `Game is being played`), Do Not Disturb access, Notification Access (if using notification triggers), Modify System Settings, and Display Over Other Apps.
-
-To maximize reliability across Chinese and stock OEM ROMs (**Vivo OriginOS / FuntouchOS, Xiaomi HyperOS, OPPO / OnePlus ColorOS / OxygenOS, Pixel / AOSP**):
-- Set **Battery** to **Unrestricted** / **High background power usage** (disable OEM battery optimization).
-- Enable **Autostart / Auto-launch** in App Info (required on OriginOS, ColorOS, and HyperOS).
-- Lock **Modes & Routines** in Recents so aggressive RAM cleaners do not kill active listeners.
-
-### 3. Optional 1-Click ADB Permission Helper (No Root)
-Connect your phone with USB Debugging enabled and run [`grant_routines_permissions_vivo.bat`](grant_routines_permissions_vivo.bat) (works on any Android phone over ADB, not just Vivo). This grants `WRITE_SECURE_SETTINGS` (for Rotation, Color Correction, Display Density), `PACKAGE_USAGE_STATS`, `DUMP`, and whitelists the app from Android Doze standby.
-
-### 4. Repository Structure & Rebuilding From Source
-- [`scripts/`](scripts) — Static dependency analyzer, binary manifest/AXML patcher, One UI shim & bridge generator, Modes & Routines smali/UI patcher, selective DEX builder (`port_turbo.py`), and ZIP verifier (`audit_zips.py`).
-- [`shims/`](shims) — Exported reference Java shims and Android runtime compatibility implementations.
-- [`live_tests/`](live_tests) — Automated ADB UI Automator probe and end-to-end trigger/action test suites.
-- [`docs/`](docs) — Detailed architecture notes and non-root platform documentation.
-- [`00_MASTER_INSTALL_GUIDE.txt`](00_MASTER_INSTALL_GUIDE.txt) — Quick offline installation reference.
-
-To rebuild from raw base APKs placed in `raw_apks/`, supply your signing keystore via environment variables:
-
-```powershell
-$env:PORT_KEYSTORE_PATH = "scripts\your_release.jks"
-$env:PORT_KEYSTORE_PASS = "<your-keystore-password>"
-$env:PORT_KEYSTORE_ALIAS = "samsungport"
-
-python -u scripts\generate_shims.py
-python -u scripts\port_turbo.py --force Samsung_Modes_and_Routines Samsung_Routines_Plus
+```text
+samsung-apps-port/
+├── assets/
+│   ├── app_icon.png              # Extracted One UI 9 squircle launcher icon
+│   ├── banner-showcase.png       # 3-screen One UI 9 visual showcase banner
+│   ├── banner-overview.png       # Feature overview banner
+│   └── badges/                   # One UI / Glass UI animated SVGs with embedded Samsung fonts
+├── scripts/
+│   ├── port_turbo.py             # Universal APK decompile, patch, rebuild & signing pipeline
+│   ├── routines_patcher.py       # One UI 9 bytecode fixes, DiffUtil / search stability & shims
+│   ├── generate_shims.py         # Android compatibility layer & One UI rounded-corner styling
+│   ├── analyze_routines.py       # Trigger/action diagnostic & class reference analyzer
+│   └── ...                       # Auxiliary signing & device testing utilities
+└── work/                         # Local decompiled workspace (ignored by Git)
 ```
