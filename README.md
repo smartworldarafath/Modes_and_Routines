@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/smartworldarafath/Modes_and_Routines/releases"><img src="https://img.shields.io/github/downloads/smartworldarafath/Modes_and_Routines/total?style=for-the-badge&logo=github&color=0ea5e9&label=Downloads" alt="Total Downloads" /></a>
-  <a href="https://hits.sh/github.com/smartworldarafath/Modes_and_Routines/"><img src="https://hits.sh/github.com/smartworldarafath/Modes_and_Routines.svg?style=for-the-badge&label=Visits&color=8b5cf6" alt="Total Visits" /></a>
+  <a href="https://github.com/smartworldarafath/Modes_and_Routines/graphs/traffic"><img src="https://raw.githubusercontent.com/smartworldarafath/smartworldarafath/main/assets/visits/Modes_and_Routines.svg" alt="Total Visits" /></a>
   <a href="https://github.com/smartworldarafath/Modes_and_Routines/watchers"><img src="https://img.shields.io/github/watchers/smartworldarafath/Modes_and_Routines?style=for-the-badge&logo=github&color=10b981&label=Watching" alt="Watching" /></a>
 </p>
 
